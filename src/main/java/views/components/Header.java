@@ -1,53 +1,58 @@
 package views.components;
 
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
 /**
- * Header superior del sistema.
+ * Encabezado.
  */
-public class Header extends VBox {
+public class Header
+        extends VBox {
 
-    /**
-     * Constructor.
-     */
     public Header() {
 
         Label title =
                 new Label(
-                        "DIRECTORIO TELEFÓNICO HASH");
+                        "DIRECTORIO TELEFÓNICO HASH"
+                );
 
         title.setStyle("""
-                -fx-text-fill: white;
-                -fx-font-size: 28px;
-                -fx-font-weight: bold;
+                -fx-font-size:
+                26px;
+
+                -fx-font-weight:
+                bold;
+
+                -fx-text-fill:
+                white;
                 """);
 
         Label subtitle =
                 new Label(
-                        "Tarea #4 - Transformación de Llaves");
+                        "Tarea #4 · Transformación de Llaves · JavaFX"
+                );
 
         subtitle.setStyle("""
-                -fx-text-fill: #CBD5E1;
-                -fx-font-size: 14px;
+                -fx-text-fill:
+                #CBD5E1;
+
+                -fx-font-size:
+                14px;
                 """);
 
-        setAlignment(
-                Pos.CENTER_LEFT);
-
-        setSpacing(5);
-
         setPadding(
-                new Insets(20));
+                new Insets(25)
+        );
+
+        setSpacing(8);
 
         setStyle("""
                 -fx-background-color:
-                #0F172A;
+                #061634;
 
                 -fx-background-radius:
-                10px;
+                15px;
                 """);
 
         getChildren().addAll(

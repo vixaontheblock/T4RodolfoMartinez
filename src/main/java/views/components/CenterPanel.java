@@ -2,12 +2,13 @@ package views.components;
 
 import javafx.scene.control.*;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 /**
  * Panel central.
  *
- * Muestra la tabla hash.
+ * Tabla Hash.
  */
 public class CenterPanel
         extends VBox {
@@ -35,9 +36,33 @@ public class CenterPanel
 
         tableView.setPlaceholder(
                 new Label(
-                        "Sin registros"
+                        "No hay registros"
                 )
         );
+
+        tableView.setColumnResizePolicy(
+                TableView.CONSTRAINED_RESIZE_POLICY
+        );
+
+        // IMPORTANTE:
+        // Hace clipping del contenido
+        // para respetar border radius
+        tableView.setStyle("""
+                -fx-background-color:
+                transparent;
+
+                -fx-background-radius:
+                12px;
+
+                -fx-border-radius:
+                12px;
+
+                -fx-border-color:
+                #CBD5E1;
+
+                -fx-padding:
+                0px;
+                """);
 
         TableColumn<Object, String>
                 indexColumn =
@@ -63,20 +88,23 @@ public class CenterPanel
                         "Correo"
                 );
 
-        indexColumn
-                .setPrefWidth(90);
+        indexColumn.setSortable(
+                false
+        );
 
-        telefonoColumn
-                .setPrefWidth(140);
+        telefonoColumn.setSortable(
+                false
+        );
 
-        nombreColumn
-                .setPrefWidth(180);
+        nombreColumn.setSortable(
+                false
+        );
 
-        correoColumn
-                .setPrefWidth(250);
+        correoColumn.setSortable(
+                false
+        );
 
-        tableView
-                .getColumns()
+        tableView.getColumns()
                 .addAll(
                         indexColumn,
                         telefonoColumn,
@@ -91,7 +119,7 @@ public class CenterPanel
     }
 
     /**
-     * Configura layout.
+     * Layout visual.
      */
     private void configureLayout() {
 
@@ -102,11 +130,55 @@ public class CenterPanel
 
         title.setStyle("""
                 -fx-font-size:
-                18px;
+                20px;
 
                 -fx-font-weight:
                 bold;
+
+                -fx-text-fill:
+                #0F172A;
                 """);
+
+        Label subtitle =
+                new Label(
+                        "Visualización de registros"
+                );
+
+        subtitle.setStyle("""
+                -fx-text-fill:
+                #64748B;
+
+                -fx-font-size:
+                12px;
+                """);
+
+        // Wrapper redondeado
+        StackPane tableWrapper =
+                new StackPane(
+                        tableView
+                );
+
+        tableWrapper.setStyle("""
+                -fx-background-color:
+                white;
+
+                -fx-background-radius:
+                12px;
+
+                -fx-border-radius:
+                12px;
+
+                -fx-border-color:
+                #CBD5E1;
+
+                -fx-padding:
+                0px;
+                """);
+
+        VBox.setVgrow(
+                tableWrapper,
+                Priority.ALWAYS
+        );
 
         setSpacing(15);
 
@@ -115,10 +187,10 @@ public class CenterPanel
                 white;
 
                 -fx-background-radius:
-                10px;
+                12px;
 
                 -fx-border-radius:
-                10px;
+                12px;
 
                 -fx-border-color:
                 #E2E8F0;
@@ -129,8 +201,8 @@ public class CenterPanel
 
         getChildren().addAll(
                 title,
-                tableView
+                subtitle,
+                tableWrapper
         );
     }
-
 }

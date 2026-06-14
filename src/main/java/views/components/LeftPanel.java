@@ -2,20 +2,21 @@ package views.components;
 
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 /**
  * Panel izquierdo.
  *
  * Contiene:
- * - Formulario
- * - Función hash
- * - Botones
+ * - Formulario de contacto
+ * - Selección de función hash
+ * - Botones de acción
  */
 public class LeftPanel
         extends VBox {
 
-    // Campos
+    // Campos de texto
     private TextField telefonoField;
     private TextField nombreField;
     private TextField correoField;
@@ -37,6 +38,8 @@ public class LeftPanel
 
         initializeComponents();
 
+        configureStyles();
+
         configureLayout();
     }
 
@@ -50,7 +53,7 @@ public class LeftPanel
 
         telefonoField
                 .setPromptText(
-                        "Teléfono"
+                        "Ej: 61234567"
                 );
 
         nombreField =
@@ -58,7 +61,7 @@ public class LeftPanel
 
         nombreField
                 .setPromptText(
-                        "Nombre"
+                        "Nombre del contacto"
                 );
 
         correoField =
@@ -66,7 +69,7 @@ public class LeftPanel
 
         correoField
                 .setPromptText(
-                        "Correo"
+                        "correo@email.com"
                 );
 
         hashComboBox =
@@ -104,59 +107,69 @@ public class LeftPanel
                 new Button(
                         "Cargar TXT"
                 );
-
-        configureButtons();
     }
 
     /**
-     * Configura estilos botones.
+     * Configura estilos.
      */
-    private void configureButtons() {
+    private void configureStyles() {
 
-        insertarBtn.setStyle("""
+        // Estilo inputs
+        String inputStyle = """
                 -fx-background-color:
-                #2563EB;
-
-                -fx-text-fill:
-                white;
+                #F8FAFC;
 
                 -fx-background-radius:
                 10px;
-                """);
 
-        buscarBtn.setStyle("""
-                -fx-background-color:
-                #16A34A;
-
-                -fx-text-fill:
-                white;
-
-                -fx-background-radius:
+                -fx-border-radius:
                 10px;
-                """);
 
-        eliminarBtn.setStyle("""
-                -fx-background-color:
-                #DC2626;
+                -fx-border-color:
+                #CBD5E1;
 
-                -fx-text-fill:
-                white;
-
-                -fx-background-radius:
+                -fx-padding:
                 10px;
-                """);
 
-        cargarTxtBtn.setStyle("""
-                -fx-background-color:
-                #64748B;
+                -fx-font-size:
+                13px;
+                """;
 
-                -fx-text-fill:
-                white;
+        telefonoField
+                .setStyle(
+                        inputStyle
+                );
 
-                -fx-background-radius:
-                10px;
-                """);
+        nombreField
+                .setStyle(
+                        inputStyle
+                );
 
+        correoField
+                .setStyle(
+                        inputStyle
+                );
+
+        // ComboBox
+        hashComboBox
+                .setStyle("""
+                        -fx-background-color:
+                        #F8FAFC;
+
+                        -fx-background-radius:
+                        10px;
+
+                        -fx-border-radius:
+                        10px;
+
+                        -fx-border-color:
+                        #CBD5E1;
+
+                        -fx-padding:
+                        5px;
+                        """);
+
+        // Botones tamaño completo
         insertarBtn.setMaxWidth(
                 Double.MAX_VALUE
         );
@@ -172,10 +185,111 @@ public class LeftPanel
         cargarTxtBtn.setMaxWidth(
                 Double.MAX_VALUE
         );
+
+        VBox.setVgrow(
+                insertarBtn,
+                Priority.NEVER
+        );
+
+        // Insertar
+        insertarBtn.setStyle("""
+                -fx-background-color:
+                #2563EB;
+
+                -fx-text-fill:
+                white;
+
+                -fx-background-radius:
+                10px;
+
+                -fx-font-weight:
+                bold;
+
+                -fx-font-size:
+                13px;
+
+                -fx-padding:
+                10px;
+
+                -fx-cursor:
+                hand;
+                """);
+
+        // Buscar
+        buscarBtn.setStyle("""
+                -fx-background-color:
+                #16A34A;
+
+                -fx-text-fill:
+                white;
+
+                -fx-background-radius:
+                10px;
+
+                -fx-font-weight:
+                bold;
+
+                -fx-font-size:
+                13px;
+
+                -fx-padding:
+                10px;
+
+                -fx-cursor:
+                hand;
+                """);
+
+        // Eliminar
+        eliminarBtn.setStyle("""
+                -fx-background-color:
+                #DC2626;
+
+                -fx-text-fill:
+                white;
+
+                -fx-background-radius:
+                10px;
+
+                -fx-font-weight:
+                bold;
+
+                -fx-font-size:
+                13px;
+
+                -fx-padding:
+                10px;
+
+                -fx-cursor:
+                hand;
+                """);
+
+        // TXT
+        cargarTxtBtn.setStyle("""
+                -fx-background-color:
+                #64748B;
+
+                -fx-text-fill:
+                white;
+
+                -fx-background-radius:
+                10px;
+
+                -fx-font-weight:
+                bold;
+
+                -fx-font-size:
+                13px;
+
+                -fx-padding:
+                10px;
+
+                -fx-cursor:
+                hand;
+                """);
     }
 
     /**
-     * Configura layout.
+     * Configura layout visual.
      */
     private void configureLayout() {
 
@@ -190,6 +304,22 @@ public class LeftPanel
 
                 -fx-font-weight:
                 bold;
+
+                -fx-text-fill:
+                #0F172A;
+                """);
+
+        Label subtitle =
+                new Label(
+                        "Ingrese la información del usuario"
+                );
+
+        subtitle.setStyle("""
+                -fx-text-fill:
+                #64748B;
+
+                -fx-font-size:
+                12px;
                 """);
 
         setSpacing(15);
@@ -198,7 +328,7 @@ public class LeftPanel
                 new Insets(20)
         );
 
-        setPrefWidth(300);
+        setPrefWidth(320);
 
         setStyle("""
                 -fx-background-color:
@@ -217,14 +347,24 @@ public class LeftPanel
         getChildren().addAll(
 
                 title,
+                subtitle,
 
-                new Label("Teléfono"),
+                new Label(
+                        "Teléfono"
+                ),
+
                 telefonoField,
 
-                new Label("Nombre"),
+                new Label(
+                        "Nombre"
+                ),
+
                 nombreField,
 
-                new Label("Correo"),
+                new Label(
+                        "Correo"
+                ),
+
                 correoField,
 
                 new Label(
@@ -240,4 +380,55 @@ public class LeftPanel
         );
     }
 
+    // ======================
+    // GETTERS
+    // ======================
+
+    public TextField
+    getTelefonoField() {
+
+        return telefonoField;
+    }
+
+    public TextField
+    getNombreField() {
+
+        return nombreField;
+    }
+
+    public TextField
+    getCorreoField() {
+
+        return correoField;
+    }
+
+    public ComboBox<String>
+    getHashComboBox() {
+
+        return hashComboBox;
+    }
+
+    public Button
+    getInsertarBtn() {
+
+        return insertarBtn;
+    }
+
+    public Button
+    getBuscarBtn() {
+
+        return buscarBtn;
+    }
+
+    public Button
+    getEliminarBtn() {
+
+        return eliminarBtn;
+    }
+
+    public Button
+    getCargarTxtBtn() {
+
+        return cargarTxtBtn;
+    }
 }

@@ -4,6 +4,7 @@ import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.stage.Stage;
 
 import views.components.CenterPanel;
@@ -14,16 +15,11 @@ import views.components.RightPanel;
 
 /**
  * Vista principal del sistema.
- *
- * Se encarga de unir todos
- * los componentes visuales.
  */
 public class MainView {
 
     /**
-     * Muestra la interfaz principal.
-     *
-     * @param stage ventana principal
+     * Muestra la interfaz.
      */
     public void show(Stage stage) {
 
@@ -31,18 +27,18 @@ public class MainView {
                 new BorderPane();
 
         root.setPadding(
-                new Insets(20));
+                new Insets(20)
+        );
 
         root.setStyle("""
                 -fx-background-color:
                 #F5F7FA;
                 """);
 
-        // Header
+        // COMPONENTES
         Header header =
                 new Header();
 
-        // Panels
         LeftPanel leftPanel =
                 new LeftPanel();
 
@@ -52,40 +48,67 @@ public class MainView {
         RightPanel rightPanel =
                 new RightPanel();
 
+        // Tamaños
+        leftPanel.setPrefWidth(340);
+
+        rightPanel.setPrefWidth(280);
+
         // Layout horizontal
         HBox content =
                 new HBox(20);
 
         content.setPadding(
-                new Insets(20, 0, 20, 0));
-
-        content.getChildren().addAll(
-                leftPanel,
-                centerPanel,
-                rightPanel
+                new Insets(
+                        20, 0, 20, 0
+                )
         );
 
-        // Footer
+        // EL CENTRO TOMA EL ESPACIO
+        HBox.setHgrow(
+                centerPanel,
+                Priority.ALWAYS
+        );
+
+        centerPanel.setMaxWidth(
+                Double.MAX_VALUE
+        );
+
+        content.getChildren()
+                .addAll(
+                        leftPanel,
+                        centerPanel,
+                        rightPanel
+                );
+
         Footer footer =
                 new Footer();
 
-        root.setTop(header);
+        root.setTop(
+                header
+        );
 
-        root.setCenter(content);
+        root.setCenter(
+                content
+        );
 
-        root.setBottom(footer);
+        root.setBottom(
+                footer
+        );
 
         Scene scene =
                 new Scene(
                         root,
                         1450,
-                        800
+                        820
                 );
 
         stage.setTitle(
-                "Tarea #4 - Tabla Hash");
+                "Tarea #4 - Tabla Hash"
+        );
 
-        stage.setScene(scene);
+        stage.setScene(
+                scene
+        );
 
         stage.show();
     }
