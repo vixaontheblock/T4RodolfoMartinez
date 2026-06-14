@@ -1,0 +1,5 @@
+61234567,Ariel,ariel@gmail.com
+62345678,Michelle,michelle@gmail.com
+63456789,Xavi,xavi@gmail.com
+64567890,Carlos,carlos@gmail.com
+65678901,Ana,ana@gmail.com

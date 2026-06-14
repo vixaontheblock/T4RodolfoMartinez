@@ -1,0 +1,10 @@
+views/MainView.class
+views/components/Footer.class
+views/components/LeftPanel.class
+views/components/CenterPanel.class
+app/App.class
+controllers/MainController.class
+model/ContactoMock.class
+views/components/RightPanel.class
+views/components/Header.class
+utils/TestData.class
