@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Debug T4 - Tabla Hash",
+            "request": "launch",
+            "mainClass": "app.App",
+            "projectName": "T4RodolfoMartinez",
+            "vmArgs": "--module-path \"${env:PATH_TO_FX}\" --add-modules javafx.controls,javafx.fxml"
+        },
+        {
+            "type": "java",
+            "name": "Debug T4 - (JavaFX en Maven local)",
+            "request": "launch",
+            "mainClass": "app.App",
+            "projectName": "T4RodolfoMartinez",
+            "classPaths": ["${command:java.project.getClasspaths}"],
+            "vmArgs": "--add-modules javafx.controls,javafx.fxml"
+        }
+    ]
+}

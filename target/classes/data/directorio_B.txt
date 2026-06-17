@@ -1,0 +1,30 @@
+# ============================================================
+#  Archivo de prueba B – directorio_B.txt
+#  Autor: Ariel
+#  Descripción: Conjunto con DUPLICADOS intencionales para
+#               verificar la detección de llaves repetidas.
+#               Úsese DESPUÉS de cargar directorio_A.txt.
+#  Formato: telefono,nombre,correo
+# ============================================================
+
+# --- Contactos nuevos (deben insertarse sin problema) ---
+60020000,Roberto Castillo,roberto.castillo@gmail.com
+60021111,Fernanda Soto,fernanda.soto@hotmail.com
+60022222,Emilio Vargas,emilio.vargas@outlook.com
+60023333,Patricia Jiménez,patricia.jimenez@yahoo.com
+60024444,Alejandro Bravo,alejandro.bravo@gmail.com
+
+# --- Duplicados respecto al archivo A (deben rechazarse) ---
+60001111,Ana García DUPLICADA,otro.correo@gmail.com
+60005555,Sofía Méndez COPIA,copia@hotmail.com
+
+# --- Duplicado interno dentro de este mismo archivo ---
+60020000,Roberto Castillo BIS,roberto.bis@gmail.com
+
+# --- Línea con formato incorrecto (falta el correo) ---
+60099999,Sin Correo
+
+# --- Más contactos válidos ---
+60025555,Natalia Aguilar,natalia.aguilar@gmail.com
+60026666,Oscar Pineda,oscar.pineda@yahoo.com
+60027777,Diana Salinas,diana.salinas@hotmail.com

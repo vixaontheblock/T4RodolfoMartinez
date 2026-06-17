@@ -5,179 +5,120 @@ import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
-/**
- * Estado del sistema.
- */
-public class RightPanel
-        extends VBox {
+import java.util.List;
 
-    /**
-     * Constructor.
-     */
+/**
+ * Panel derecho: estado del sistema.
+ */
+public class RightPanel extends VBox {
+
+    private final TextArea   collisionArea;
+    private final ProgressBar progressBar;
+    private final Label      percentage;
+    private final Label      statsLabel;
+
     public RightPanel() {
 
-        Label title =
-                new Label(
-                        "ESTADO DEL SISTEMA"
-                );
-
+        Label title = new Label("ESTADO DEL SISTEMA");
         title.setStyle("""
-                -fx-font-size:
-                20px;
-
-                -fx-font-weight:
-                bold;
-
-                -fx-text-fill:
-                #0F172A;
+                -fx-font-size: 20px;
+                -fx-font-weight: bold;
+                -fx-text-fill: #0F172A;
                 """);
 
-        Label subtitle =
-                new Label(
-                        "Monitoreo de tabla hash"
-                );
-
+        Label subtitle = new Label("Monitoreo de tabla hash");
         subtitle.setStyle("""
-                -fx-text-fill:
-                #64748B;
-
-                -fx-font-size:
-                12px;
+                -fx-text-fill: #64748B;
+                -fx-font-size: 12px;
                 """);
 
-        // ==================
-        // COLISIONES
-        // ==================
+        // ── Colisiones ────────────────────────────────────────────────────────
 
-        Label collisionsTitle =
-                new Label(
-                        "COLISIONES"
-                );
+        Label collisionsTitle = new Label("COLISIONES");
+        collisionsTitle.setStyle("-fx-font-weight: bold;");
 
-        collisionsTitle.setStyle("""
-                -fx-font-weight:
-                bold;
-                """);
-
-        TextArea collisionArea =
-                new TextArea();
-
-        collisionArea
-                .setEditable(false);
-
-        collisionArea
-                .setPromptText(
-                        "Esperando datos..."
-                );
-
-        collisionArea
-                .setPrefHeight(220);
-
+        collisionArea = new TextArea();
+        collisionArea.setEditable(false);
+        collisionArea.setPromptText("Esperando datos...");
+        collisionArea.setPrefHeight(180);
         collisionArea.setStyle("""
-                -fx-background-color:
-                transparent;
-
-                -fx-border-color:
-                transparent;
+                -fx-background-color: transparent;
+                -fx-border-color: transparent;
                 """);
 
-        // Wrapper redondeado
-        StackPane collisionWrapper =
-                new StackPane(
-                        collisionArea
-                );
-
+        StackPane collisionWrapper = new StackPane(collisionArea);
         collisionWrapper.setStyle("""
-                -fx-background-color:
-                #F8FAFC;
-
-                -fx-background-radius:
-                12px;
-
-                -fx-border-radius:
-                12px;
-
-                -fx-border-color:
-                #CBD5E1;
-
-                -fx-padding:
-                5px;
+                -fx-background-color: #F8FAFC;
+                -fx-background-radius: 12px;
+                -fx-border-radius: 12px;
+                -fx-border-color: #CBD5E1;
+                -fx-padding: 5px;
                 """);
 
-        // ==================
-        // OCUPACIÓN
-        // ==================
+        // ── Estadísticas ──────────────────────────────────────────────────────
 
-        Label occupancyTitle =
-                new Label(
-                        "OCUPACIÓN"
-                );
-
-        occupancyTitle.setStyle("""
-                -fx-font-weight:
-                bold;
+        statsLabel = new Label("Elementos: 0 / 50   |   Colisiones: 0");
+        statsLabel.setStyle("""
+                -fx-text-fill: #475569;
+                -fx-font-size: 12px;
                 """);
 
-        ProgressBar progressBar =
-                new ProgressBar(0);
+        // ── Ocupación ─────────────────────────────────────────────────────────
 
-        progressBar
-                .setPrefWidth(240);
+        Label occupancyTitle = new Label("OCUPACIÓN");
+        occupancyTitle.setStyle("-fx-font-weight: bold;");
 
-        progressBar.setStyle("""
-                -fx-accent:
-                #2563EB;
-                """);
+        progressBar = new ProgressBar(0);
+        progressBar.setPrefWidth(240);
+        progressBar.setStyle("-fx-accent: #2563EB;");
 
-        // MÁS PEQUEÑO
-        Label percentage =
-                new Label(
-                        "0%"
-                );
-
+        percentage = new Label("0%");
         percentage.setStyle("""
-                -fx-font-size:
-                18px;
-
-                -fx-font-weight:
-                bold;
-
-                -fx-text-fill:
-                #2563EB;
+                -fx-font-size: 18px;
+                -fx-font-weight: bold;
+                -fx-text-fill: #2563EB;
                 """);
 
-        setSpacing(18);
-
-        setPadding(
-                new Insets(20)
-        );
-
+        setSpacing(12);
+        setPadding(new Insets(20));
         setPrefWidth(280);
-
         setStyle("""
-                -fx-background-color:
-                white;
-
-                -fx-background-radius:
-                12px;
-
-                -fx-border-radius:
-                12px;
-
-                -fx-border-color:
-                #E2E8F0;
+                -fx-background-color: white;
+                -fx-background-radius: 12px;
+                -fx-border-radius: 12px;
+                -fx-border-color: #E2E8F0;
                 """);
 
         getChildren().addAll(
-                title,
-                subtitle,
-
-                collisionsTitle,
-                collisionWrapper,
-
-                occupancyTitle,
-                progressBar,
-                percentage
+            title, subtitle,
+            collisionsTitle, collisionWrapper,
+            statsLabel,
+            occupancyTitle, progressBar, percentage
         );
+    }
+
+    // ── API pública ───────────────────────────────────────────────────────────
+
+    /** Actualiza los indicadores de estado. */
+    public void actualizarEstado(int ocupados, int total, int colisiones, double pct) {
+        double ratio = total > 0 ? (double) ocupados / total : 0;
+        progressBar.setProgress(ratio);
+        percentage.setText(String.format("%.1f%%", pct));
+        statsLabel.setText(
+            "Elementos: " + ocupados + " / " + total
+            + "   |   Colisiones: " + colisiones
+        );
+        collisionArea.setText("Colisiones detectadas: " + colisiones
+            + "\nElementos: " + ocupados
+            + "\nEspacios libres: " + (total - ocupados));
+    }
+
+    /** Muestra el log de carga del TXT. */
+    public void setMensajesCarga(List<String> mensajes) {
+        StringBuilder sb = new StringBuilder();
+        for (String m : mensajes) {
+            sb.append(m).append("\n");
+        }
+        collisionArea.setText(sb.toString());
     }
 }

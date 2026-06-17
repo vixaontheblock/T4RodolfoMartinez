@@ -1,0 +1,23 @@
+# ============================================================
+#  Archivo de prueba A – directorio_A.txt
+#  Autor: Ariel
+#  Descripción: Conjunto de contactos SIN duplicados internos.
+#               Sirve para probar inserción limpia en la tabla.
+#  Formato: telefono,nombre,correo
+# ============================================================
+
+60001111,Ana García,ana.garcia@gmail.com
+60002222,Luis Pérez,luis.perez@hotmail.com
+60003333,María López,maria.lopez@yahoo.com
+60004444,Carlos Ruiz,carlos.ruiz@gmail.com
+60005555,Sofía Méndez,sofia.mendez@outlook.com
+60006666,Pedro Torres,pedro.torres@gmail.com
+60007777,Valeria Núñez,valeria.nunez@hotmail.com
+60008888,Diego Flores,diego.flores@gmail.com
+60009999,Camila Reyes,camila.reyes@yahoo.com
+60010000,Andrés Vega,andres.vega@gmail.com
+60011111,Lucia Mora,lucia.mora@outlook.com
+60012222,Santiago Díaz,santiago.diaz@hotmail.com
+60013333,Gabriela Cruz,gabriela.cruz@gmail.com
+60014444,Miguel Ángel Ramos,miguel.ramos@gmail.com
+60015555,Isabella Herrera,isabella.herrera@yahoo.com

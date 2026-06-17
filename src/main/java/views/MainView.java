@@ -1,5 +1,6 @@
 package views;
 
+import controllers.MainController;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
@@ -18,98 +19,45 @@ import views.components.RightPanel;
  */
 public class MainView {
 
-    /**
-     * Muestra la interfaz.
-     */
     public void show(Stage stage) {
 
-        BorderPane root =
-                new BorderPane();
-
-        root.setPadding(
-                new Insets(20)
-        );
-
+        BorderPane root = new BorderPane();
+        root.setPadding(new Insets(20));
         root.setStyle("""
-                -fx-background-color:
-                #F5F7FA;
+                -fx-background-color: #F5F7FA;
                 """);
 
-        // COMPONENTES
-        Header header =
-                new Header();
-
-        LeftPanel leftPanel =
-                new LeftPanel();
-
-        CenterPanel centerPanel =
-                new CenterPanel();
-
-        RightPanel rightPanel =
-                new RightPanel();
+        // Componentes
+        Header      header      = new Header();
+        LeftPanel   leftPanel   = new LeftPanel();
+        CenterPanel centerPanel = new CenterPanel();
+        RightPanel  rightPanel  = new RightPanel();
+        Footer      footer      = new Footer();
 
         // Tamaños
         leftPanel.setPrefWidth(340);
-
         rightPanel.setPrefWidth(280);
 
         // Layout horizontal
-        HBox content =
-                new HBox(20);
+        HBox content = new HBox(20);
+        content.setPadding(new Insets(20, 0, 20, 0));
 
-        content.setPadding(
-                new Insets(
-                        20, 0, 20, 0
-                )
-        );
+        HBox.setHgrow(centerPanel, Priority.ALWAYS);
+        centerPanel.setMaxWidth(Double.MAX_VALUE);
 
-        // EL CENTRO TOMA EL ESPACIO
-        HBox.setHgrow(
-                centerPanel,
-                Priority.ALWAYS
-        );
+        content.getChildren().addAll(leftPanel, centerPanel, rightPanel);
 
-        centerPanel.setMaxWidth(
-                Double.MAX_VALUE
-        );
+        root.setTop(header);
+        root.setCenter(content);
+        root.setBottom(footer);
 
-        content.getChildren()
-                .addAll(
-                        leftPanel,
-                        centerPanel,
-                        rightPanel
-                );
+        Scene scene = new Scene(root, 1450, 820);
 
-        Footer footer =
-                new Footer();
-
-        root.setTop(
-                header
-        );
-
-        root.setCenter(
-                content
-        );
-
-        root.setBottom(
-                footer
-        );
-
-        Scene scene =
-                new Scene(
-                        root,
-                        1450,
-                        820
-                );
-
-        stage.setTitle(
-                "Tarea #4 - Tabla Hash"
-        );
-
-        stage.setScene(
-                scene
-        );
-
+        stage.setTitle("Tarea #4 - Tabla Hash");
+        stage.setScene(scene);
         stage.show();
+
+        // Conectar lógica con UI — DESPUÉS de show() para que la escena esté lista
+        new MainController(leftPanel, centerPanel, rightPanel);
     }
 }
